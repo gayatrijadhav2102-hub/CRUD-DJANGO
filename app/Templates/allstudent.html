@@ -1,0 +1,42 @@
+{% load static %}
+
+<html>
+    <head>
+        <title>Welcome to CRUD APP</title>
+          </head>
+<body>
+    <h1>hello</h1>
+    <table>
+    <tr>
+        <th>ID</th>
+        <th>Student Name</th>
+        <th>City</th>
+        <th>Address</th>
+        <th>Action</th>
+    </tr>
+    {% for i in data %}
+    <tbody>
+        <tr>
+            <td>{{i.id}}<td>
+   
+            <td> {{i.Student_name}}<td>
+        
+            <td>{{i.City}}<td>
+       
+            <td>{{i.Address}}<td>
+            <td>
+                <span><a href="{% url 'student_update' i.id %}">Edit</a></span>
+                {% comment %} <span>Update<a href={% url "" %}></a><span> {% endcomment %}
+                <span><a href="{% url 'student_delete' i.id %}">Delete</a></span>
+            <td>
+                
+            
+        </tr>
+    </tbody>
+    {% endfor %}
+    </table>
+  
+    
+       
+   </body>
+</html>

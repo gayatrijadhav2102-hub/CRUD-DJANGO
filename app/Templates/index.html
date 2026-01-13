@@ -1,0 +1,13 @@
+<html>
+    <head>
+        <title>Welcome to CRUD APP</title>
+    </head>
+<body>
+    <h1>{% if form.instance.id %}Edit{% else %}Create{% endif %} Task</h1>
+   <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }} 
+    <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
